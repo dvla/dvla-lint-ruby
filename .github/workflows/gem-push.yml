@@ -9,14 +9,15 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        ruby-version: [ '3.2', '3.3', '3.4' ]
+        ruby-version: [ '3.4', '4.0' ]
 
     steps:
-      - uses: actions/checkout@v2
+      - uses: actions/checkout@v4
       - name: Set up Ruby
         uses: ruby/setup-ruby@v1
         with:
           ruby-version: ${{ matrix.ruby-version }}
+          bundler: '4'
           bundler-cache: true # runs 'bundle install' and caches installed gems automatically
       - name: Run tests
         run: bundle exec rspec
@@ -29,11 +30,12 @@ jobs:
       contents: read
 
     steps:
-      - uses: actions/checkout@v2
-      - name: Set up Ruby 3.4.2
+      - uses: actions/checkout@v4
+      - name: Set up Ruby 4.0
         uses: ruby/setup-ruby@v1
         with:
-          ruby-version: 3.4.2
+          ruby-version: '4.0'
+          bundler: '4'
           bundler-cache: true
 
       - name: Publish to RubyGems
